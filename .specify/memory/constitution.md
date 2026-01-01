@@ -1,55 +1,49 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- 
+Sync Impact Report:
+Version change: N/A (initial version) → 1.0.0
+List of modified principles: N/A (initial constitution)
+Added sections: All principles and sections are newly added
+Removed sections: N/A
+Templates requiring updates: 
+- .specify/templates/plan-template.md ✅ reviewed - no specific updates needed
+- .specify/templates/spec-template.md ✅ reviewed - no specific updates needed  
+- .specify/templates/tasks-template.md ✅ reviewed - no specific updates needed
+- .specify/templates/adr-template.md ✅ reviewed - no specific updates needed
+- .specify/templates/checklist-template.md ✅ reviewed - no specific updates needed
+- .specify/templates/agent-file-template.md ✅ reviewed - no specific updates needed
+- README.md ⚠ pending - file does not exist yet, should be created to reference constitution
+Follow-up TODOs: None
+-->
+
+# AI-Native Todo Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Progressive Enhancement
+Each phase must build on the previous phase without breaking functionality. Start with simplicity first, scalability later. Each phase must be independently runnable with no premature optimization for future phases.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Clean Architecture and Separation of Concerns
+Maintain clear boundaries between components. Code readability and maintainability prioritized. Each phase must follow deterministic behavior in early phases.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Phase-Appropriate Technology Stack
+Technology usage must strictly follow the phase definitions. Phase 1: Python console app with in-memory storage only. Phase 2: Next.js frontend with FastAPI backend. Phase 3: AI integration with OpenAI. Phase 4: Containerization with Docker. Phase 5: Microservices with Kafka and Dapr.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Deterministic Backend Operations
+All AI actions must map to deterministic backend operations. AI must act as an assistant not a data owner. Natural language interactions must maintain system reliability.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Production-Grade Practices
+Production-grade practices introduced phase-by-phase. Configuration via environment variables only. No hardcoded secrets or credentials. Documentation required for every phase.
 
-### [PRINCIPLE_6_NAME]
+### Safe and Explainable AI
+AI interactions must be safe, explainable, and traceable. All AI-powered features must maintain transparency in operations and decisions.
 
+## Phase Constraints and Requirements
+Phase 1: In-memory Python console app with no external persistence, console-based interaction only, clear command-driven UI (add, list, update, delete, exit). Phase 2: Full-stack web application with Next.js frontend, FastAPI backend, SQLModel ORM, Neon PostgreSQL database. Phase 3: AI-powered chatbot with OpenAI integration, agent framework, and MCP SDK tooling. Phase 4: Local Kubernetes deployment with Docker, Minikube, Helm charts. Phase 5: Advanced deployment with Kafka messaging, Dapr service orchestration, microservices-ready architecture.
 
-[PRINCIPLE__DESCRIPTION]
-
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow
+Each phase must build progressively without breaking existing functionality. Smooth transitions between phases with minimal refactoring. Clean, testable, and modular codebase required. All phases must be independently runnable.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+All phases must comply with their defined technology stack and constraints. Constitution supersedes all other practices. Amendments require documentation and approval. All implementations must verify compliance with phase-specific requirements.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-01 | **Last Amended**: 2026-01-01
